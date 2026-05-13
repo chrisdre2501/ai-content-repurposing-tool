@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Content Repurposing Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>AI Content Repurposing Tool</h1>
+    <p class="subtitle">Type a topic — get a blog post + 5 repurposed formats instantly</p>
+
+    <div class="form-group">
+      <label>Content Topic</label>
+      <input type="text" id="topic" placeholder="e.g. How to display Sideshow collectibles at home">
+    </div>
+
+    <div class="form-group">
+      <label>Industry or Niche</label>
+      <input type="text" id="industry" placeholder="e.g. Collectibles, Art, Marketing, Tech">
+    </div>
+
+    <div class="form-group">
+      <label>Brand Voice</label>
+      <select id="voice">
+        <option>Professional and authoritative</option>
+        <option>Friendly and conversational</option>
+        <option>Bold and energetic</option>
+        <option>Educational and informative</option>
+        <option>Witty and entertaining</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Target Audience</label>
+      <input type="text" id="audience" placeholder="e.g. Serious collectors and Sideshow enthusiasts">
+    </div>
+
+    <div class="form-group">
+      <label>Your Claude API Key</label>
+      <input type="password" id="apikey" placeholder="sk-ant-...">
+      <small>Stays in your browser only — never sent anywhere except Anthropic.</small>
+    </div>
+
+    <button id="generate" onclick="generateContent()">Generate Content</button>
+
+    <div id="loading" class="hidden">⟳ Researching topic and generating content...</div>
+
+    <div id="output" class="hidden">
+      <h2>Your Repurposed Content</h2>
+
+      <div class="field-label">🔍 Research Summary</div>
+      <div id="research" class="output-field research-field"></div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="showTab('blog')">📝 Blog Post</button>
+        <button class="tab-btn" onclick="showTab('linkedin')">💼 LinkedIn</button>
+        <button class="tab-btn" onclick="showTab('twitter')">🐦 X Thread</button>
+        <button class="tab-btn" onclick="showTab('email')">📧 Email</button>
+        <button class="tab-btn" onclick="showTab('video')">🎬 Video Script</button>
+        <button class="tab-btn" onclick="showTab('faq')">❓ FAQ</button>
+      </div>
+
+      <div id="tab-blog" class="tab-content active">
+        <div class="field-label">Blog Post</div>
+        <div id="blog" class="output-field"></div>
+      </div>
+
+      <div id="tab-linkedin" class="tab-content">
+        <div class="field-label">LinkedIn Post</div>
+        <div id="linkedin" class="output-field"></div>
+      </div>
+
+      <div id="tab-twitter" class="tab-content">
+        <div class="field-label">Twitter / X Thread</div>
+        <div id="twitter" class="output-field"></div>
+      </div>
+
+      <div id="tab-email" class="tab-content">
+        <div class="field-label">Email Newsletter</div>
+        <div id="email" class="output-field"></div>
+      </div>
+
+      <div id="tab-video" class="tab-content">
+        <div class="field-label">Short-Form Video Script</div>
+        <div id="video" class="output-field"></div>
+      </div>
+
+      <div id="tab-faq" class="tab-content">
+        <div class="field-label">FAQ Page</div>
+        <div id="faq" class="output-field"></div>
+      </div>
+
+      <button onclick="copyActive()">Copy Current Tab to Clipboard</button>
+      <button class="btn-secondary" onclick="copyAll()">Copy All Content</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
