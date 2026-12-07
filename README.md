@@ -27,7 +27,7 @@ simultaneously. One input, six outputs, all research-backed.
 ## Tech Stack
 
 - HTML / CSS / JavaScript
-- Claude API (claude-sonnet-4-5)
+- Claude API (claude-sonnet-5-5)
 - Anthropic Web Search Tool
 - Live Server (local development)
 
@@ -60,10 +60,6 @@ Generated in under 2 minutes:
 - Email newsletter with subject line and preview text
 - 90-second video script with camera directions
 - 6-question FAQ with detailed answers
-
-## Demo
-
-[Add your Loom video link here]
 
 ## Built By
 
